@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123f82">
+  <meta name="description" content="Explore DOMS stationery for writing, learning and creative ideas.">
+  <title>DOMS Stationery | Make room for ideas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --blue: #123f82;
+      --blue-deep: #0a2857;
+      --blue-bright: #1762b8;
+      --red: #e83d43;
+      --yellow: #ffc844;
+      --ink: #172338;
+      --muted: #667287;
+      --paper: #f5f7fb;
+      --white: #fff;
+      --line: #e6eaf1;
+      --shadow: 0 18px 55px rgba(20, 45, 85, .12);
+      font-family: "DM Sans", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; min-width: 320px; color: var(--ink); background: var(--white); }
+    body, button, a { font-family: "DM Sans", sans-serif; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1190px, calc(100% - 48px)); margin-inline: auto; }
+
+    .announcement {
+      padding: 9px 18px;
+      color: #fff;
+      background: var(--blue);
+      text-align: center;
+      font-size: .73rem;
+      font-weight: 600;
+      letter-spacing: .035em;
+    }
+    .announcement strong { color: var(--yellow); }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(18, 63, 130, .08);
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(16px);
+      transition: box-shadow .25s ease;
+    }
+    .site-header.is-scrolled { box-shadow: 0 8px 26px rgba(13, 39, 79, .1); }
+    .nav-row {
+      display: flex;
+      min-height: 78px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      flex: 0 0 auto;
+    }
+    .brand-mark {
+      display: block;
+      width: 145px;
+      height: 62px;
+      overflow: hidden;
+      transition: transform .3s ease;
+    }
+    .brand-logo { width: 100%; height: 100%; object-fit: contain; }
+    .brand:hover .brand-mark { transform: scale(1.035); }
+    .main-nav { display: flex; align-items: center; gap: 30px; }
+    .main-nav a {
+      position: relative;
+      padding: 11px 0;
+      color: #4b586d;
+      font-size: .82rem;
+      font-weight: 600;
+      transition: color .2s ease;
+    }
+    .main-nav a:not(.nav-cta)::after {
+      position: absolute;
+      right: 0;
+      bottom: 4px;
+      left: 0;
+      height: 2px;
+      background: var(--red);
+      content: "";
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .22s ease;
+    }
+    .main-nav a:hover { color: var(--blue); }
+    .main-nav a:hover::after { transform: scaleX(1); }
+    .nav-cta, .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--red);
+      color: white !important;
+      font-size: .79rem !important;
+      font-weight: 700 !important;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .nav-cta { padding: 12px 19px !important; box-shadow: 0 8px 18px rgba(232, 61, 67, .2); }
+    .nav-cta:hover, .button:hover { transform: translateY(-2px); background: #d72d34; box-shadow: 0 11px 24px rgba(232, 61, 67, .26); }
+    .nav-cta::after { display: none; }
+
+    .nav-showcase {
+      display: flex;
+      align-items: center;
+      padding-left: 3px;
+    }
+    .nav-bubble {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      margin-left: -7px;
+      overflow: hidden;
+      place-items: center;
+      border: 2px solid white;
+      border-radius: 50%;
+      background: #eaf1ff;
+      box-shadow: 0 3px 9px rgba(18, 63, 130, .13);
+      animation: nav-bob 3s ease-in-out infinite;
+    }
+    .nav-bubble:nth-child(2) { animation-delay: .35s; }
+    .nav-bubble:nth-child(3) { animation-delay: .7s; }
+    .nav-bubble img { width: 100%; height: 100%; object-fit: cover; }
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: white;
+      cursor: pointer;
+    }
+    .menu-toggle span, .menu-toggle::before, .menu-toggle::after {
+      display: block;
+      width: 18px;
+      height: 2px;
+      margin: 4px auto;
+      border-radius: 4px;
+      background: var(--blue);
+      content: "";
+      transition: transform .2s ease, opacity .2s ease;
+    }
+    .menu-toggle[aria-expanded="true"] span { opacity: 0; }
+    .menu-toggle[aria-expanded="true"]::before { transform: translateY(6px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"]::after { transform: translateY(-6px) rotate(-45deg); }
+
+    .hero {
+      position: relative;
+      min-height: min(690px, calc(100svh - 110px));
+      overflow: hidden;
+      background: var(--blue-deep);
+      color: white;
+      isolation: isolate;
+    }
+    .hero-slides, .hero-slide, .hero-photo { position: absolute; inset: 0; }
+    .hero-slide {
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .9s ease, visibility .9s ease;
+    }
+    .hero-slide.is-active { z-index: 1; opacity: 1; visibility: visible; }
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.06);
+      transition: transform 7s ease;
+    }
+    .hero-slide.is-active .hero-photo img { transform: scale(1); }
+    .hero-slide::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(6, 27, 62, .91) 0%, rgba(9, 41, 88, .7) 44%, rgba(9, 41, 88, .08) 100%);
+      content: "";
+    }
+    .hero-slide.slide-light::after {
+      background: linear-gradient(90deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.87) 42%, rgba(255,255,255,.1) 100%);
+    }
+    .hero-slide.slide-light { color: var(--blue-deep); }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      width: min(1190px, calc(100% - 48px));
+      min-height: inherit;
+      align-items: center;
+      margin-inline: auto;
+      padding: 75px 0 110px;
+      pointer-events: none;
+    }
+    .hero-copy { max-width: 600px; pointer-events: auto; }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 18px;
+      color: #ffe28c;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .slide-light .hero-kicker { color: var(--red); }
+    .hero-kicker::before { width: 25px; height: 2px; background: currentColor; content: ""; }
+    .hero h1 {
+      max-width: 640px;
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5.7rem);
+      font-weight: 800;
+      letter-spacing: -.075em;
+      line-height: .99;
+    }
+    .hero h1 span { color: #ffd05f; }
+    .slide-light h1 span { color: var(--red); }
+    .hero-description {
+      max-width: 480px;
+      margin: 21px 0 28px;
+      color: rgba(255,255,255,.83);
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+    .slide-light .hero-description { color: #526179; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button { min-height: 48px; padding: 0 21px; cursor: pointer; }
+    .button-blue { background: var(--blue); box-shadow: 0 8px 18px rgba(18, 63, 130, .2); }
+    .button-blue:hover { background: var(--blue-deep); box-shadow: 0 11px 24px rgba(18, 63, 130, .27); }
+    .button-ghost {
+      border: 1px solid rgba(255,255,255,.5);
+      background: rgba(255,255,255,.08);
+      color: white !important;
+      box-shadow: none;
+    }
+    .slide-light .button-ghost { border-color: rgba(18,63,130,.25); color: var(--blue) !important; }
+    .button-ghost:hover { background: rgba(255,255,255,.18); box-shadow: none; }
+    .slide-light .button-ghost:hover { background: rgba(18,63,130,.08); }
+    .hero-slide.is-active .hero-kicker { animation: slide-up .65s .08s both; }
+    .hero-slide.is-active h1 { animation: slide-up .75s .17s both; }
+    .hero-slide.is-active .hero-description { animation: slide-up .75s .27s both; }
+    .hero-slide.is-active .hero-actions { animation: slide-up .75s .38s both; }
+    .slider-controls {
+      position: absolute;
+      right: max(24px, calc((100% - 1190px) / 2));
+      bottom: 32px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .slider-arrow {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.5);
+      border-radius: 50%;
+      background: rgba(255,255,255,.12);
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .slider-arrow:hover { transform: scale(1.08); background: rgba(255,255,255,.26); }
+    .slider-dots { display: flex; gap: 7px; margin-inline: 5px; }
+    .slider-dot {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 99px;
+      background: rgba(255,255,255,.55);
+      cursor: pointer;
+      transition: width .25s ease, background .25s ease;
+    }
+    .slider-dot.is-active { width: 24px; background: var(--yellow); }
+
+    .trust-row {
+      position: relative;
+      z-index: 3;
+      margin-top: -1px;
+      background: white;
+      box-shadow: 0 9px 26px rgba(20, 45, 85, .06);
+    }
+    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .trust-item {
+      display: flex;
+      min-height: 98px;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      padding: 16px;
+      border-right: 1px solid var(--line);
+    }
+    .trust-item:last-child { border-right: 0; }
+    .trust-icon {
+      display: grid;
+      width: 43px;
+      height: 43px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 14px;
+      background: #edf3ff;
+      color: var(--blue);
+      font-size: 1.25rem;
+    }
+    .trust-item strong { display: block; color: var(--blue-deep); font-size: .83rem; }
+    .trust-item small { display: block; margin-top: 3px; color: var(--muted); font-size: .69rem; }
+
+    .section { padding: 92px 0; }
+    .section-heading { max-width: 650px; margin: 0 auto 38px; text-align: center; }
+    .section-kicker {
+      margin: 0 0 9px;
+      color: var(--red);
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .section-heading h2 {
+      margin: 0;
+      color: var(--blue-deep);
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -.065em;
+      line-height: 1.1;
+    }
+    .section-heading > p:last-child { margin: 13px auto 0; color: var(--muted); font-size: .94rem; line-height: 1.7; }
+    .collection { background: var(--paper); }
+    .collection-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 23px;
+    }
+    .collection-toolbar p { margin: 0; color: var(--muted); font-size: .8rem; }
+    .filter-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .filter-button {
+      padding: 9px 14px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: transparent;
+      color: #637087;
+      cursor: pointer;
+      font-size: .75rem;
+      font-weight: 700;
+      transition: color .2s ease, background .2s ease, transform .2s ease;
+    }
+    .filter-button:hover { transform: translateY(-2px); color: var(--blue); }
+    .filter-button.is-active { background: var(--blue); color: white; }
+    .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .product-card {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid rgba(18,63,130,.07);
+      border-radius: 18px;
+      background: white;
+      box-shadow: 0 8px 28px rgba(20,45,85,.05);
+      transition: opacity .55s ease, transform .42s cubic-bezier(.2,.75,.25,1), box-shadow .3s ease, border-color .3s ease;
+    }
+    .js-ready .product-card { opacity: 0; transform: translateY(24px); }
+    .js-ready .product-card.is-visible { opacity: 1; transform: translateY(0); }
+    .js-ready .product-card.is-hidden { display: none; }
+    .product-card:hover, .product-card:focus-within {
+      z-index: 1;
+      transform: translateY(-8px);
+      border-color: rgba(232,61,67,.3);
+      box-shadow: var(--shadow);
+    }
+    .product-image {
+      position: relative;
+      display: grid;
+      height: 250px;
+      overflow: hidden;
+      place-items: center;
+      isolation: isolate;
+      background: #e8efff;
+    }
+    .product-card:nth-child(6n + 2) .product-image { background: #fff0e8; }
+    .product-card:nth-child(6n + 3) .product-image { background: #fff4d8; }
+    .product-card:nth-child(6n + 4) .product-image { background: #e3f3ec; }
+    .product-card:nth-child(6n + 5) .product-image { background: #e6efff; }
+    .product-card:nth-child(6n + 6) .product-image { background: #ffebee; }
+    .product-image::before, .product-image::after {
+      position: absolute;
+      z-index: -1;
+      border: 1px solid rgba(255,255,255,.75);
+      border-radius: 50%;
+      content: "";
+      transition: transform .5s cubic-bezier(.2,.75,.25,1);
+    }
+    .product-image::before { width: 215px; height: 215px; transform: translate(20px,20px); }
+    .product-image::after { width: 145px; height: 145px; transform: translate(-75px,-48px); }
+    .product-card:hover .product-image::before { transform: translate(15px,12px) scale(1.1); }
+    .product-card:hover .product-image::after { transform: translate(-65px,-55px) scale(1.1); }
+    .product-image img {
+      width: 88%;
+      height: 88%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      filter: drop-shadow(0 13px 15px rgba(16, 35, 67, .12));
+      transition: transform .5s cubic-bezier(.2,.75,.25,1), filter .3s ease;
+    }
+    .js-ready .product-card.is-visible .product-image img { animation: photo-arrive .7s cubic-bezier(.2,.75,.25,1) both; }
+    .product-card:hover .product-image img { transform: scale(1.1) rotate(-2deg); filter: drop-shadow(0 18px 17px rgba(16,35,67,.2)); }
+    .product-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.88);
+      color: var(--blue);
+      font-size: .62rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      backdrop-filter: blur(8px);
+    }
+    .product-badge.badge-red { background: var(--red); color: white; }
+    .wish-button {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.88);
+      color: #657187;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform .2s ease, color .2s ease;
+    }
+    .wish-button:hover, .wish-button[aria-pressed="true"] { transform: scale(1.1); color: var(--red); }
+    .product-info { padding: 17px 18px 18px; }
+    .product-category { margin: 0; color: var(--blue-bright); font-size: .63rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .product-info h3 { margin: 7px 0 5px; color: var(--blue-deep); font-family: "Manrope", sans-serif; font-size: 1.02rem; letter-spacing: -.035em; }
+    .product-description { min-height: 35px; margin: 0; color: var(--muted); font-size: .76rem; line-height: 1.5; }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 13px; border-top: 1px solid #edf0f5; }
+    .price { margin: 0; color: var(--blue-deep); font-family: "Manrope", sans-serif; font-size: 1.06rem; font-weight: 800; white-space: nowrap; }
+    .old-price { margin-left: 4px; color: #9aa3b0; font-family: "DM Sans", sans-serif; font-size: .72rem; font-weight: 500; text-decoration: line-through; }
+    .add-button {
+      display: inline-flex;
+      min-height: 37px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 12px;
+      border: 1px solid #dfe7f5;
+      border-radius: 10px;
+      background: #f5f8ff;
+      color: var(--blue);
+      cursor: pointer;
+      font-size: .7rem;
+      font-weight: 800;
+      transition: transform .2s ease, color .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .add-button:hover { transform: translateY(-2px); border-color: var(--blue); background: var(--blue); color: white; }
+    .add-button.is-added { border-color: #cdebd8; background: #eff9f2; color: #26734a; }
+    .add-plus { display: inline-block; font-size: 1rem; font-weight: 500; transition: transform .2s ease; }
+    .add-button:hover .add-plus { transform: rotate(90deg); }
+
+    .story { overflow: hidden; background: white; }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(35px, 7vw, 90px); }
+    .story-visual { position: relative; min-height: 390px; }
+    .story-visual img { position: absolute; width: min(90%, 500px); height: 100%; object-fit: cover; border-radius: 22px; box-shadow: var(--shadow); }
+    .story-visual::before { position: absolute; top: 28px; left: 28px; width: min(90%, 500px); height: 100%; border: 2px solid #f5c84f; border-radius: 22px; content: ""; }
+    .story-copy .section-kicker { margin-bottom: 11px; }
+    .story-copy h2 { margin: 0; color: var(--blue-deep); font-family: "Manrope", sans-serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; letter-spacing: -.065em; line-height: 1.08; }
+    .story-copy > p:not(.section-kicker) { margin: 16px 0 22px; color: var(--muted); font-size: .9rem; line-height: 1.8; }
+    .story-points { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .story-point { display: flex; align-items: center; gap: 9px; color: #35445c; font-size: .8rem; font-weight: 700; }
+    .story-point span { display: grid; width: 26px; height: 26px; place-items: center; border-radius: 50%; background: #eaf2ff; color: var(--blue); }
+
+    .footer {
+      padding: 62px 0 22px;
+      background: var(--blue-deep);
+      color: rgba(255,255,255,.79);
+    }
+    .footer-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1.35fr; gap: 35px; padding-bottom: 40px; }
+    .footer .brand-mark { border-radius: 4px; background: white; }
+    .footer-about p { max-width: 280px; margin: 17px 0 0; font-size: .78rem; line-height: 1.8; }
+    .footer h3 { margin: 2px 0 16px; color: white; font-family: "Manrope", sans-serif; font-size: .87rem; }
+    .footer-links { display: grid; gap: 11px; }
+    .footer-links a, .footer-contact a, .footer-contact p { margin: 0; color: rgba(255,255,255,.72); font-size: .77rem; line-height: 1.65; transition: color .2s ease; }
+    .footer-links a:hover, .footer-contact a:hover { color: var(--yellow); }
+    .footer-contact { display: grid; gap: 11px; }
+    .contact-line { display: flex; align-items: flex-start; gap: 9px; }
+    .contact-line span { flex: 0 0 auto; color: var(--yellow); }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 15px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.14); color: rgba(255,255,255,.56); font-size: .68rem; }
+    .footer-bottom p { margin: 0; }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 40;
+      max-width: min(360px, calc(100vw - 32px));
+      padding: 13px 17px;
+      border-radius: 12px;
+      background: var(--blue-deep);
+      box-shadow: 0 12px 32px rgba(10,40,87,.25);
+      color: white;
+      font-size: .8rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.is-visible { opacity: 1; transform: translateY(0); }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.75,.25,1); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .reveal:nth-child(3n + 2) { transition-delay: 80ms; }
+    .reveal:nth-child(3n + 3) { transition-delay: 150ms; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    @keyframes slide-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes nav-bob {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      50% { transform: translateY(-4px) rotate(3deg); }
+    }
+    @keyframes photo-arrive {
+      from { opacity: 0; filter: blur(7px); }
+      to { opacity: 1; filter: drop-shadow(0 13px 15px rgba(16,35,67,.12)); }
+    }
+
+    @media (max-width: 980px) {
+      .nav-showcase { display: none; }
+      .main-nav { gap: 20px; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .story-grid { gap: 42px; }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 34px, 540px); }
+      .announcement { font-size: .66rem; }
+      .nav-row { min-height: 68px; }
+      .menu-toggle { display: block; margin-left: auto; }
+      .main-nav {
+        position: absolute;
+        top: calc(100% - 1px);
+        right: 0;
+        left: 0;
+        display: flex;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 2px;
+        padding: 0 22px;
+        overflow: hidden;
+        background: white;
+        box-shadow: 0 14px 22px rgba(13,39,79,.1);
+        max-height: 0;
+        transition: max-height .3s ease, padding .3s ease;
+      }
+      .main-nav.is-open { max-height: 360px; padding: 10px 22px 18px; }
+      .main-nav a { padding: 12px 4px; }
+      .main-nav .nav-cta { align-self: flex-start; margin-top: 5px; padding: 11px 17px !important; }
+      .hero { min-height: 620px; min-height: min(690px, calc(100svh - 90px)); }
+      .hero-content { width: calc(100% - 38px); padding: 65px 0 105px; }
+      .hero-slide::after { background: linear-gradient(90deg, rgba(6,27,62,.88), rgba(6,27,62,.52) 75%, rgba(6,27,62,.22)); }
+      .hero-slide.slide-light::after { background: linear-gradient(90deg, rgba(255,255,255,.93), rgba(255,255,255,.72) 78%, rgba(255,255,255,.36)); }
+      .hero h1 { font-size: clamp(2.8rem, 13vw, 4.3rem); }
+      .hero-description { max-width: 400px; font-size: .9rem; }
+      .slider-controls { right: 19px; bottom: 22px; }
+      .trust-grid { grid-template-columns: 1fr 1fr; }
+      .trust-item { min-height: 82px; justify-content: flex-start; border-bottom: 1px solid var(--line); }
+      .trust-item:nth-child(2) { border-right: 0; }
+      .trust-item:nth-child(n + 3) { border-bottom: 0; }
+      .trust-icon { width: 37px; height: 37px; }
+      .section { padding: 69px 0; }
+      .collection-toolbar { align-items: flex-start; flex-direction: column; }
+      .filter-list { gap: 4px; }
+      .filter-button { padding: 8px 11px; font-size: .69rem; }
+      .product-grid { gap: 13px; }
+      .product-image { height: 205px; }
+      .product-info { padding: 14px 13px; }
+      .product-bottom { align-items: flex-start; flex-direction: column; }
+      .story-grid { grid-template-columns: 1fr; gap: 45px; }
+      .story-visual { min-height: 330px; }
+      .story-visual img, .story-visual::before { width: 88%; }
+      .story-copy { order: -1; }
+      .footer-grid { gap: 28px 20px; }
+    }
+    @media (max-width: 440px) {
+      .product-grid { grid-template-columns: 1fr; }
+      .product-card { display: grid; grid-template-columns: 40% 1fr; }
+      .product-image { height: 100%; min-height: 195px; }
+      .product-image img { width: 100%; height: 90%; }
+      .product-info { align-self: center; padding: 14px 12px; }
+      .product-info h3 { font-size: .92rem; }
+      .product-description { font-size: .7rem; }
+      .product-bottom { gap: 8px; margin-top: 10px; padding-top: 9px; }
+      .add-button { min-height: 34px; padding: 0 10px; }
+      .product-badge { top: 9px; left: 8px; max-width: calc(100% - 43px); padding: 6px 8px; font-size: .55rem; }
+      .wish-button { top: 7px; right: 7px; width: 31px; height: 31px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-about, .footer-contact { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">A little more colour, a lot more <strong>possibility.</strong> Discover the DOMS collection.</div>
+  <header class="site-header" id="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="#home" aria-label="DOMS Stationery home">
+        <span class="brand-mark"><img class="brand-logo" src="../doms%20logo.webp" alt="DOMS Stationery — Every ambition needs preparation"></span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><span></span></button>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#collection">Shop</a>
+        <a href="#story">Our story</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="#collection">Explore products <span aria-hidden="true">↗</span></a>
+      </nav>
+      <div class="nav-showcase" aria-hidden="true">
+        <span class="nav-bubble"><img src="../domszoompencil.webp" alt=""></span>
+        <span class="nav-bubble"><img src="../domscrayons.webp" alt=""></span>
+        <span class="nav-bubble"><img src="../domsgeometry.webp" alt=""></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-label="Featured collection">
+      <div class="hero-slides">
+        <article class="hero-slide is-active" data-slide>
+          <div class="hero-photo"><img src="../domshero6.jpg" alt="Colourful stationery arranged around a bright creative workspace"></div>
+          <div class="hero-content">
+            <div class="hero-copy">
+              <p class="hero-kicker">Tools for every kind of idea</p>
+              <h1>Make room<br>for <span>big ideas.</span></h1>
+              <p class="hero-description">From the first pencil sketch to a masterpiece in colour, find the little things that help your imagination go further.</p>
+              <div class="hero-actions">
+                <a class="button" href="#collection">Shop the collection <span aria-hidden="true">→</span></a>
+                <a class="button button-ghost" href="#story">Discover DOMS</a>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="hero-slide slide-light" data-slide aria-hidden="true">
+          <div class="hero-photo"><img src="../domshero7.jpg" alt="A colourful range of DOMS art and stationery products"></div>
+          <div class="hero-content">
+            <div class="hero-copy">
+              <p class="hero-kicker">A kit full of possibility</p>
+              <h1>More colour.<br>More <span>create.</span></h1>
+              <p class="hero-description">Bring every bright thought to life with expressive colour, thoughtfully made for curious minds.</p>
+              <div class="hero-actions">
+                <a class="button button-blue" href="#collection">Find your colour <span aria-hidden="true">→</span></a>
+                <a class="button button-ghost" href="#collection">Browse art supplies</a>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="hero-slide" data-slide aria-hidden="true">
+          <div class="hero-photo"><img src="../domshero5.jpg" alt="DOMS stationery surrounded by colourful drawing and writing tools"></div>
+          <div class="hero-content">
+            <div class="hero-copy">
+              <p class="hero-kicker">Ready for the everyday</p>
+              <h1>Little tools.<br><span>Limitless you.</span></h1>
+              <p class="hero-description">Make school days, studio days and everything in between a little more inspiring.</p>
+              <div class="hero-actions">
+                <a class="button" href="#collection">Meet your new favourites <span aria-hidden="true">→</span></a>
+                <a class="button button-ghost" href="#contact">Get in touch</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="slider-controls" aria-label="Hero slideshow controls">
+        <button class="slider-arrow" type="button" data-direction="-1" aria-label="Previous slide">←</button>
+        <div class="slider-dots" role="group" aria-label="Choose a slide"></div>
+        <button class="slider-arrow" type="button" data-direction="1" aria-label="Next slide">→</button>
+      </div>
+    </section>
+
+    <section class="trust-row" aria-label="Why shop DOMS">
+      <div class="wrap trust-grid">
+        <div class="trust-item reveal"><span class="trust-icon" aria-hidden="true">✦</span><span><strong>Made for imagination</strong><small>Ideas start right here</small></span></div>
+        <div class="trust-item reveal"><span class="trust-icon" aria-hidden="true">✎</span><span><strong>Everyday essentials</strong><small>Ready when you are</small></span></div>
+        <div class="trust-item reveal"><span class="trust-icon" aria-hidden="true">◎</span><span><strong>Colour your world</strong><small>Make every mark count</small></span></div>
+        <div class="trust-item reveal"><span class="trust-icon" aria-hidden="true">♡</span><span><strong>For every age</strong><small>Made to learn and play</small></span></div>
+      </div>
+    </section>
+
+    <section class="section collection" id="collection">
+      <div class="wrap">
+        <header class="section-heading reveal">
+          <p class="section-kicker">The DOMS collection</p>
+          <h2>Find your next favourite.</h2>
+          <p>Thoughtful stationery for everyday notes, curious classrooms and wonderfully colourful ideas.</p>
+        </header>
+        <div class="collection-toolbar">
+          <p><strong id="product-count">10</strong> little things to make a big difference</p>
+          <div class="filter-list" role="group" aria-label="Filter products">
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Everything</button>
+            <button class="filter-button" type="button" data-filter="writing" aria-pressed="false">Writing</button>
+            <button class="filter-button" type="button" data-filter="art" aria-pressed="false">Art & colour</button>
+            <button class="filter-button" type="button" data-filter="school" aria-pressed="false">School</button>
+          </div>
+        </div>
+        <div class="product-grid" id="product-grid">
+          <article class="product-card" data-category="writing">
+            <div class="product-image">
+              <span class="product-badge">Bestseller</span>
+              <button class="wish-button" type="button" aria-label="Add Zoom Triangle Pencils to wishlist" aria-pressed="false">♡</button>
+              <img src="../domszoompencil.webp" alt="DOMS Zoom Triangle Pencils" loading="lazy">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Writing · Set of 10</p>
+              <h3>Zoom Triangle Pencils</h3>
+              <p class="product-description">A comfortable grip for ideas that keep going.</p>
+              <div class="product-bottom"><p class="price">₹60 <span class="old-price">₹80</span></p><button class="add-button" type="button" data-product="Zoom Triangle Pencils">Add to bag <span class="add-plus" aria-hidden="true">+</span></button></div>
+            </div>
+          </article>
+          <article class="product-card" data-category="art">
+            <div class="product-image">
+              <span class="product-badge badge-red">Creative pick</span>
+              <button class="wish-button" type="button" aria-label="Add Express Art Kit to wishlist" aria-pressed="false">♡</button>
+              <img src="../domsbag.webp" alt="DOMS Express Art Kit" loading="lazy">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Art & colour · 1 kit</p>
+              <h3>Express Art Kit</h3>
+              <p class="product-description">All the little tools for your next big idea.</p>
+              <div class="product-bottom"><p class="price">₹599 <span class="old-price">₹999</span></p><button class="add-button" type="button" data-product="Express Art Kit">Add to bag <span class="add-plus" aria-hidden="true">+</span></button></div>
+            </div>
+          </article>
+          <article class="product-card" data-category="art">
+            <div class="product-image">
+              <span class="product-badge">14 bright shades</span>
+              <button class="wish-button" type="button" aria-label="Add Max Sketch Pens to wishlist" aria-pressed="false">♡</button>
+              <img src="../doms sketch.webp" alt="DOMS Max Sketch Pens in assorted colours" loading="lazy">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Art & colour · 14 shades</p>
+              <h3>Max Sketch Pens</h3>
+              <p class="product-description">Smooth, vivid colour for every kind of creation.</p>
+              <div class="product-bottom"><p class="price">₹95</p><button class="add-button" type="button" data-product="Max Sketch Pens">Add to bag <span class="add-plus" aria-hidden="true">+</span></button></div>
+            </div>
+          </article>
+          <article class="product-card" data-category="school">
+            <div class="product-image">
+              <span class="product-badge">Everyday essential</span>
+              <button class="wish-button" type="button" aria-label="Add Dust Free Erasers to wishlist" aria-pressed="false">♡</button>
+              <img src="../domsnondusteraser.webp" alt="DOMS Dust Free Eraser" loading="lazy">
+            </div>
+            <div class="product-info">
+              <p class="product-category">School · Pack of 5</p>
+              <h3>Dust Free Erasers</h3>
+              <p class="product-description">A clean slate, whenever you need one.</p>
+              <div class="product-bottom"><p class="price">₹20</p><button class="add-button" type="button" data-product="Dust Free Erasers">Add to bag <span class="add-plus" aria-hidden="true">+</span></button></div>
+            </div>
+          </article>
+          <article class="product-card" data-category="school">
+            <div class="product-image">
+              <span class="product-badge badge-red">Back to school</span>
+              <button class="wish-button" type="button" aria-label="Add Geometry Box to wishlist" aria-pressed="false">♡</button>
+              <img src="../domsgeometry.webp" alt="DOMS Geometry Box" loading="lazy">
+            </div>
+            <div class="product-info">
+              <p class="product-category">School · Geometry</p>
+              <h3>Geometry Box</h3>
+              <p class="product-description">Precision and possibility, all in one place.</p>
+              <div class="product-bottom"><p class="price">₹150 <span class="old-price">₹200</span></p><button class="add-button" type="button" data-product="Geometry Box">Add to bag <span class="add-plus" aria-hidden="true">+</span></button></div>
+            </div>
+          </article>
+          <article class="product-card" data-category="art">
+            <div class="product-image">
+              <span class="product-badge">Colour favourite</span>
+              <button class="wish-button" type="button" aria-label="Add Wax Crayons to wishlist" aria-pressed="false">♡</button>
+              <img src="../domscrayons.webp" alt="DOMS Wax Crayons" loading="lazy">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Art & colour · 24 shades</p>
+              <h3>Wax Crayons</h3>
+              <p class="product-description">Rich, easy colour for wonderfully big imagination.</p>
+              <div class="product-bottom"><p class="price">₹120</p><button class="add-button" type="button" data-product="Wax Crayons">Add to bag <span class="add-plus" aria-hidden="true">+</span></button></div>
+            </div>
+          </article>
+          <article class="product-card" data-category="art">
+            <div class="product-image">
+              <span class="product-badge badge-red">Creative kit</span>
+              <button class="wish-button" type="button" aria-label="Add Art Apps NXT Kit to wishlist" aria-pressed="false">♡</button>
+              <img src="../domshero2.webp" alt="DOMS Art Apps NXT creative kit and drawing supplies" loading="lazy">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Art & colour · Creative kit</p>
+              <h3>Art Apps NXT Kit</h3>
+              <p class="product-description">A complete set of colourful tools for curious creators.</p>
+              <div class="product-bottom"><p class="price">Explore kit</p><a class="add-button" href="mailto:support@domsstationery.com?subject=Art%20Apps%20NXT%20Kit">Enquire <span class="add-plus" aria-hidden="true">↗</span></a></div>
+            </div>
+          </article>
+          <article class="product-card" data-category="school">
+            <div class="product-image">
+              <span class="product-badge">All-in-one set</span>
+              <button class="wish-button" type="button" aria-label="Add DOMS Smart Kit to wishlist" aria-pressed="false">♡</button>
+              <img src="../domshero7.jpg" alt="DOMS Smart Kit with a range of school and creative supplies" loading="lazy">
+            </div>
+            <div class="product-info">
+              <p class="product-category">School · Multi-piece kit</p>
+              <h3>DOMS Smart Kit</h3>
+              <p class="product-description">Everyday school essentials, ready for a fresh start.</p>
+              <div class="product-bottom"><p class="price">Explore kit</p><a class="add-button" href="mailto:support@domsstationery.com?subject=DOMS%20Smart%20Kit">Enquire <span class="add-plus" aria-hidden="true">↗</span></a></div>
+            </div>
+          </article>
+          <article class="product-card" data-category="writing">
+            <div class="product-image">
+              <span class="product-badge">The collection</span>
+              <button class="wish-button" type="button" aria-label="Add DOMS Everyday Stationery Set to wishlist" aria-pressed="false">♡</button>
+              <img src="../domshero3.jpg" alt="A colourful assortment of DOMS everyday stationery products" loading="lazy">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Writing · Everyday essentials</p>
+              <h3>Everyday Stationery Set</h3>
+              <p class="product-description">A bright line-up of favourites for desks and school bags.</p>
+              <div class="product-bottom"><p class="price">Explore range</p><a class="add-button" href="mailto:support@domsstationery.com?subject=DOMS%20Everyday%20Stationery">Enquire <span class="add-plus" aria-hidden="true">↗</span></a></div>
+            </div>
+          </article>
+          <article class="product-card" data-category="writing">
+            <div class="product-image">
+              <span class="product-badge badge-red">New arrival</span>
+              <button class="wish-button" type="button" aria-label="Add DOMS A4 Rocket Spiral Notebook to wishlist" aria-pressed="false">♡</button>
+              <img src="../doms%20notebook.jpg" alt="DOMS A4 one-subject spiral notebook with a rocket cover" loading="lazy">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Writing · A4 spiral</p>
+              <h3>A4 Rocket Spiral Notebook</h3>
+              <p class="product-description">A fresh page for big ideas, plans and everyday notes.</p>
+              <div class="product-bottom"><p class="price">Explore notebook</p><a class="add-button" href="mailto:support@domsstationery.com?subject=DOMS%20A4%20Rocket%20Spiral%20Notebook">Enquire <span class="add-plus" aria-hidden="true">↗</span></a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story" id="story">
+      <div class="wrap story-grid">
+        <div class="story-visual reveal"><img src="../domshero2.webp" alt="A collection of DOMS creative stationery and art supplies" loading="lazy"></div>
+        <div class="story-copy reveal">
+          <p class="section-kicker">Every ambition needs preparation</p>
+          <h2>Made for the ideas you can't wait to make.</h2>
+          <p>From classroom essentials to tools for big creative plans, DOMS brings colour, confidence and a little more possibility to everyday moments.</p>
+          <div class="story-points">
+            <div class="story-point"><span aria-hidden="true">✓</span> Made to create</div>
+            <div class="story-point"><span aria-hidden="true">✓</span> Ready to explore</div>
+            <div class="story-point"><span aria-hidden="true">✓</span> For every day</div>
+            <div class="story-point"><span aria-hidden="true">✓</span> For every idea</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="#home">
+            <span class="brand-mark"><img class="brand-logo" src="../doms%20logo.webp" alt="DOMS Stationery — Every ambition needs preparation"></span>
+          </a>
+          <p>Tools for every kind of idea. Add colour, make a mark and make today a little more creative.</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#collection">Shop products</a>
+            <a href="#story">Our story</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+        <div>
+          <h3>Collections</h3>
+          <div class="footer-links">
+            <a href="#collection" data-footer-filter="writing">Writing essentials</a>
+            <a href="#collection" data-footer-filter="art">Art & colour</a>
+            <a href="#collection" data-footer-filter="school">School supplies</a>
+          </div>
+        </div>
+        <div class="footer-contact">
+          <h3>Get in touch</h3>
+          <div class="contact-line"><span aria-hidden="true">⌖</span><p>123, Stationery Lane, Near High Court,<br>Mumbai - 400001, Maharashtra, India</p></div>
+          <div class="contact-line"><span aria-hidden="true">✉</span><a href="mailto:support@domsstationery.com">support@domsstationery.com</a></div>
+          <div class="contact-line"><span aria-hidden="true">☎</span><a href="tel:+919876543210">+91 98765 43210</a></div>
+          <p>Monday – Saturday · 9:00 AM – 8:00 PM</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="current-year">2026</span> DOMS Stationery. All rights reserved.</p>
+        <p>Every ambition needs preparation.</p>
+      </div>
+    </div>
+  </footer>
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+  <script>
+    const header = document.querySelector("#site-header");
+    const slides = [...document.querySelectorAll("[data-slide]")];
+    const dotsContainer = document.querySelector(".slider-dots");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let activeSlide = 0;
+    let slideTimer;
+    let toastTimer;
+    let bagCount = 0;
+
+    slides.forEach((_, index) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = `slider-dot${index === 0 ? " is-active" : ""}`;
+      dot.setAttribute("aria-label", `Show slide ${index + 1}`);
+      dot.setAttribute("aria-current", index === 0 ? "true" : "false");
+      dot.addEventListener("click", () => showSlide(index));
+      dotsContainer.append(dot);
+    });
+
+    function showSlide(index) {
+      activeSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => {
+        const isActive = slideIndex === activeSlide;
+        slide.classList.toggle("is-active", isActive);
+        slide.setAttribute("aria-hidden", String(!isActive));
+      });
+      [...dotsContainer.children].forEach((dot, dotIndex) => {
+        const isActive = dotIndex === activeSlide;
+        dot.classList.toggle("is-active", isActive);
+        dot.setAttribute("aria-current", String(isActive));
+      });
+      resetSlider();
+    }
+
+    function resetSlider() {
+      window.clearInterval(slideTimer);
+      if (!reducedMotion) slideTimer = window.setInterval(() => showSlide(activeSlide + 1), 5500);
+    }
+
+    document.querySelectorAll(".slider-arrow").forEach((button) => {
+      button.addEventListener("click", () => showSlide(activeSlide + Number(button.dataset.direction)));
+    });
+    document.querySelector(".hero").addEventListener("mouseenter", () => window.clearInterval(slideTimer));
+    document.querySelector(".hero").addEventListener("mouseleave", resetSlider);
+    resetSlider();
+
+    const menuToggle = document.querySelector("#menu-toggle");
+    const mainNav = document.querySelector("#main-nav");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") !== "true";
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+      mainNav.classList.toggle("is-open", isOpen);
+    });
+    mainNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+        mainNav.classList.remove("is-open");
+      });
+    });
+
+    const cards = [...document.querySelectorAll(".product-card")];
+    const filters = [...document.querySelectorAll(".filter-button")];
+    const productCount = document.querySelector("#product-count");
+    filters.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+        filters.forEach((item) => {
+          const selected = item === button;
+          item.classList.toggle("is-active", selected);
+          item.setAttribute("aria-pressed", String(selected));
+        });
+        let count = 0;
+        cards.forEach((card) => {
+          const visible = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("is-hidden", !visible);
+          card.setAttribute("aria-hidden", String(!visible));
+          if (visible) count += 1;
+        });
+        productCount.textContent = String(count).padStart(2, "0");
+      });
+    });
+
+    const toast = document.querySelector("#toast");
+    function notify(message) {
+      toast.textContent = message;
+      toast.classList.add("is-visible");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 2400);
+    }
+
+    document.querySelector("#product-grid").addEventListener("click", (event) => {
+      const addButton = event.target.closest(".add-button");
+      if (addButton && addButton.tagName === "BUTTON") {
+        bagCount += 1;
+        addButton.classList.add("is-added");
+        window.setTimeout(() => addButton.classList.remove("is-added"), 850);
+        notify(`${addButton.dataset.product} added to your bag · ${bagCount} ${bagCount === 1 ? "item" : "items"}`);
+        return;
+      }
+      if (addButton) return;
+      const wishButton = event.target.closest(".wish-button");
+      if (wishButton) {
+        const saved = wishButton.getAttribute("aria-pressed") !== "true";
+        wishButton.setAttribute("aria-pressed", String(saved));
+        wishButton.textContent = saved ? "♥" : "♡";
+        const name = wishButton.closest(".product-card").querySelector("h3").textContent;
+        notify(saved ? `${name} saved to your favourites.` : `${name} removed from your favourites.`);
+      }
+    });
+
+    document.querySelectorAll("[data-footer-filter]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const filterButton = document.querySelector(`[data-filter="${link.dataset.footerFilter}"]`);
+        if (filterButton) filterButton.click();
+      });
+    });
+
+    const revealTargets = document.querySelectorAll(".reveal, .product-card");
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
+      revealTargets.forEach((target, index) => {
+        if (target.matches(".product-card")) target.style.transitionDelay = `${(index % 3) * 80}ms`;
+        revealObserver.observe(target);
+      });
+    } else {
+      revealTargets.forEach((target) => target.classList.add("is-visible"));
+    }
+
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("is-scrolled", window.scrollY > 12);
+    }, { passive: true });
+
+    document.querySelector("#current-year").textContent = String(new Date().getFullYear());
+    document.documentElement.classList.add("js-ready");
+  </script>
+</body>
+</html>
